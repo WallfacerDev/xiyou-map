@@ -1,0 +1,16 @@
+{
+  "name": "xiyou-map",
+  "version": "0.1.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test": "node scripts/validate_data.mjs && node scripts/test_quest.mjs && node scripts/test_learn.mjs && node scripts/test_pwa.mjs && node scripts/test_build.mjs",
+    "test:browser": "node scripts/test_browser.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

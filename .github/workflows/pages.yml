@@ -1,0 +1,47 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Assemble site
+        run: npm run build:pages
+      - name: Report skipped deployment
+        if: ${{ !github.event.repository.has_pages }}
+        run: echo "::notice::仓库尚未启用 GitHub Pages，本次只测试和打包，不发布。"
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ github.event.repository.has_pages }}
+        with:
+          path: _site
+
+  # 仓库启用 Pages（Source 选 GitHub Actions）后自动恢复发布。
+  deploy:
+    needs: build
+    if: ${{ github.event.repository.has_pages }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4

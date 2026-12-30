@@ -1,0 +1,20 @@
+[package]
+name = "xiyou-map"
+version = "0.1.0"
+description = "《西游记》八十一难离线导读地图"
+edition = "2021"
+publish = false
+
+[lib]
+name = "xiyou_map_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

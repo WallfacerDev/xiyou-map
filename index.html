@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="西游取经路——《西游记》八十一难学习导读" />
+  <meta name="theme-color" content="#b5452f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="取经路" />
+  <title>西游取经路</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/style.css?v=20271229i" />
+</head>
+<body>
+  <div id="atlas-shell">
+    <header id="nav-bar">
+      <div class="brand-group">
+        <h1>
+          <a class="home-link" href="./" title="回到首页">
+            <span class="seal-mark">西游取经路</span>
+          </a>
+          <span class="subtitle-mark">《西游记》八十一难导读</span>
+        </h1>
+      </div>
+      <div class="control-strip">
+        <button id="hud" class="hud" type="button" title="功德 · 星数 · 图鉴收集，点击打开闯关" aria-label="闯关与收集进度">
+          <span class="hud-item" title="功德"><i aria-hidden="true">德</i><b id="hud-merit">0</b></span>
+          <span class="hud-item" title="已得星"><i aria-hidden="true">星</i><b id="hud-stars">0</b></span>
+          <span class="hud-item" title="图鉴"><i aria-hidden="true">鉴</i><b id="hud-dex">0</b></span>
+        </button>
+        <button id="btn-open-text" class="action-btn subtle" type="button" title="本地离线全文">全文</button>
+      </div>
+    </header>
+
+    <main id="workspace-body">
+      <div id="map-search-box" role="search">
+        <div class="search-input-wrap">
+          <svg class="search-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input id="inp-search" type="search" role="combobox" autocomplete="off" placeholder="搜难名 / 专题 / 回目 / 考点" aria-label="搜索" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list" />
+        </div>
+        <ul id="search-results" class="search-results-list is-hidden" role="listbox" aria-label="搜索结果"></ul>
+        <p id="search-empty" class="is-hidden" role="status"></p>
+      </div>
+
+      <nav id="start-bar" class="continue-bar start-bar" aria-label="开始学习">
+        <button type="button" data-start="first">从第1难开始</button>
+        <button type="button" data-start="naotian">大闹天宫</button>
+        <button type="button" data-start="baigu">三打白骨精</button>
+      </nav>
+
+      <nav id="continue-bar" class="continue-bar is-hidden" aria-label="继续学习">
+        <button type="button" data-continue="journey">上次读到</button>
+        <button type="button" data-continue="read">继续阅读</button>
+        <button type="button" data-continue="review">复习错题</button>
+      </nav>
+
+      <aside id="chronicle-pane">
+        <div class="guide-tabs" role="tablist" aria-label="导读分段">
+          <button type="button" class="guide-tab is-active" role="tab" id="tab-stop" data-tab="stop" aria-controls="guide-panel-stop" aria-selected="true">本难</button>
+          <button type="button" class="guide-tab" role="tab" id="tab-quest" data-tab="quest" aria-controls="guide-panel-quest" aria-selected="false">闯关</button>
+          <button type="button" class="guide-tab" role="tab" id="tab-dex" data-tab="dex" aria-controls="guide-panel-dex" aria-selected="false">图鉴</button>
+          <button type="button" class="guide-tab" role="tab" id="tab-exam" data-tab="exam" aria-controls="guide-panel-study" aria-selected="false">考点</button>
+          <button type="button" class="guide-tab" role="tab" id="tab-study" data-tab="study" aria-controls="guide-panel-study" aria-selected="false">复习</button>
+          <button type="button" class="guide-tab" role="tab" id="tab-cast" data-tab="cast" aria-controls="guide-panel-cast" aria-selected="false">人物</button>
+          <button type="button" class="guide-tab" role="tab" id="tab-book" data-tab="book" aria-controls="guide-panel-book" aria-selected="false">总览</button>
+        </div>
+
+        <div id="chronicle-scroll" class="chronicle-scroll">
+          <div id="guide-panel-stop" class="guide-panel" role="tabpanel" aria-labelledby="tab-stop" data-panel="stop">
+            <div class="stop-detail" id="stop-detail">
+              <p class="detail-meta" id="detail-meta"></p>
+              <h3 class="detail-title" id="detail-title"></h3>
+              <p class="detail-alias" id="detail-alias" hidden></p>
+              <p class="detail-place" id="detail-place"></p>
+              <p class="detail-couplet" id="detail-couplet"></p>
+              <p class="detail-oneliner" id="detail-oneliner"></p>
+              <div class="detail-actions">
+                <button type="button" class="detail-link" id="detail-link">看原文</button>
+                <button type="button" class="detail-quest" id="btn-quest-stop" data-quest-n="0">闯本难 <span id="detail-stars" class="detail-stars" aria-label="本难星级"></span></button>
+                <button type="button" class="detail-link" id="btn-related-cast">相关人物</button>
+                <span id="related-reading"></span>
+              </div>
+              <p class="detail-desc" id="detail-desc"></p>
+              <blockquote class="detail-quote" id="detail-quote"></blockquote>
+              <div id="guide-deep" class="guide-deep is-hidden"></div>
+            </div>
+
+            <div class="milestone-section">
+              <h3>八十一难 <span class="muted">共 81 难</span> <span class="muted" id="progress-readout"></span></h3>
+              <ul id="milestone-list"></ul>
+              <p class="milestone-tools"><button type="button" id="btn-clear-progress" class="text-btn">清空已读</button></p>
+            </div>
+          </div>
+
+          <div id="guide-panel-quest" class="guide-panel is-hidden" role="tabpanel" aria-labelledby="tab-quest" data-panel="quest">
+            <div id="quest-body" class="quest-body"></div>
+          </div>
+
+          <div id="guide-panel-dex" class="guide-panel is-hidden" role="tabpanel" aria-labelledby="tab-dex" data-panel="dex">
+            <div id="dex-body" class="dex-body"></div>
+          </div>
+
+          <div id="guide-panel-study" class="guide-panel is-hidden" role="tabpanel" aria-labelledby="tab-study" data-panel="study">
+            <div id="study-body" class="study-body"></div>
+          </div>
+
+          <div id="guide-panel-cast" class="guide-panel is-hidden" role="tabpanel" aria-labelledby="tab-cast" data-panel="cast">
+            <div id="cast-guide-body" class="cast-guide-body"></div>
+          </div>
+
+          <div id="guide-panel-book" class="guide-panel is-hidden" role="tabpanel" aria-labelledby="tab-book" data-panel="book">
+            <div id="book-guide-body" class="book-guide-body"></div>
+            <p id="offline-status" class="theme-line">正在检查正文离线缓存…</p>
+            <p class="theme-line" id="web-handouts" hidden>
+              打印讲义
+              <a href="print/西游记初中精读册.html">初中精读册</a> ·
+              <a href="print/西游记速记册.html">速记册</a> ·
+              <a href="print/西游记高中研读册.html">高中研读册</a>
+            </p>
+            <p class="disclaimer-box">
+              面向初中名著阅读，并附高中整本书进阶：难名据第九十九回难簿（前80难），第81难依正文情节补足。初中先看考点、得分点和易错；高中再看回目细读与讨论。<a href="licenses.html">许可与来源</a>
+            </p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer id="scrubber-dock">
+      <div id="scrubber-rail-wrap">
+        <div id="scrubber-bubble" class="is-hidden"><span id="bubble-text"></span></div>
+        <div id="phase-rail" role="group" aria-label="取经阶段"></div>
+        <input id="scrubber" type="range" min="0" max="80" value="0" step="1" aria-label="八十一难进度" />
+      </div>
+
+      <div class="year-stepper">
+        <button id="btn-prev" class="step-nav-btn" type="button" aria-label="上一难">‹</button>
+        <span id="step-label" class="year-readout">第1难</span>
+        <button id="btn-next" class="step-nav-btn" type="button" aria-label="下一难">›</button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" role="status" aria-live="polite"></div>
+  <div id="quest-overlay" class="quest-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="quest-title"></div>
+
+  <script src="js/canon.js?v=20271229h"></script>
+  <script src="js/ordeals.js?v=20271229h"></script>
+  <script src="js/data.js?v=20271229c"></script>
+  <script src="js/guide.js?v=20271229h"></script>
+  <script src="js/guide-extra.js?v=20270103a"></script>
+  <script src="js/guide-plus.js?v=20271229i"></script>
+  <script src="js/academy.js?v=20271229c"></script>
+  <script src="js/bestiary.js?v=20270103a"></script>
+  <script src="js/relations.js?v=20270103a"></script>
+  <script src="js/quizbank.js?v=20271229h"></script>
+  <script src="js/pinyin-map.js?v=20261222"></script>
+  <script src="js/progress.js?v=20261223g"></script>
+  <script src="js/reader.js?v=20271229f"></script>
+  <script src="js/app.js?v=20271229i"></script>
+  <script src="js/quest.js?v=20271229d"></script>
+  <script src="js/relgraph.js?v=20261223g"></script>
+  <script src="js/dex.js?v=20271229i"></script>
+  <script src="js/study.js?v=20271229i"></script>
+</body>
+</html>
